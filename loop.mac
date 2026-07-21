@@ -1,0 +1,27 @@
+#looping macro
+
+# World geometry
+###############################
+/world/side 10 mm
+###############################
+
+# Nucleus geometry
+###############################
+/nucleus/exist 0
+/control/alias r_nucleus 9
+/control/multiply h {r_nucleus} 2.4
+/nucleus/NucleusRadius {r_nucleus} um
+###############################
+
+/run/reinitializeGeometry
+
+/control/add initial_radius {h} 0.001
+
+/control/add final_radius {initial_radius} 99
+
+#/control/loop scandet.mac outer_radius 25.001 {final_radius} 1
+
+/control/loop scandet.mac outer_radius 45.001 45.001 1
+
+#/control/loop scandet.mac outer_radius  {initial_radius} {final_radius} 1
+

@@ -1,0 +1,91 @@
+###############################
+#PARAMETERS in um
+###############################
+/control/alias world_side 50000
+/control/alias outer_radius 11.5
+/control/alias r_nucleus 4
+/control/alias r_cylinder 3000
+/control/alias height_cylinder 10
+
+###############################
+# GEOMETRY
+###############################
+/world/side {world_side} um
+
+/cylinder/radius {r_cylinder} um
+/cylinder/height {height_cylinder} um
+
+/wedge/exist 0
+/wedge/radius {outer_radius} um
+
+/nucleus/exist 0
+/nucleus/radius {r_nucleus} um
+
+/run/reinitializeGeometry
+/run/initialize
+
+###############################
+# RADIOACTIVE SOURCE
+###############################
+# I-131
+/gps/particle ion
+/gps/ion 53 131 0 0
+
+#pointlike
+#/gps/pos/type Point
+
+#environment - Emisphere
+
+/control/divide pos_emi {height_cylinder} 2
+/control/divide half_height_cylinder {height_cylinder} 2
+
+#/gps/pos/type Volume
+#/gps/pos/shape Sphere
+#/gps/pos/centre 0 0 {pos_emi} um
+#/gps/pos/radius {r_cylinder} mm
+#/gps/pos/confine physEmiSphere
+
+#environment - Tube
+
+#/gps/pos/type Volume
+#/gps/pos/shape Cylinder
+#/gps/pos/centre 0 0 0 um
+#/gps/pos/radius {r_cylinder} um
+#/gps/pos/halfz {half_height_cylinder} um
+
+#membrane
+
+/control/multiply h 2.4 {r_nucleus}
+/control/subtract cut {outer_radius} {h}
+/control/add posCell {cut} {half_height_cylinder}
+
+#/gps/pos/type Surface
+#/gps/pos/shape Sphere
+#/gps/pos/centre 0 0 -{posCell} um
+#/gps/pos/radius {outer_radius} um
+#/gps/pos/confine physCell
+
+#cytoplasm
+#/gps/pos/type Volume
+#/gps/pos/shape Sphere
+#/gps/pos/centre 0 0 -{posCell}
+#/gps/pos/radius {outer_radius} um
+#/gps/pos/confine physCell
+
+/gps/ang/type iso
+/gps/energy 0 MeV
+
+###############################
+# GRAPHIC INTERFACE
+###############################
+/vis/open OGL
+/vis/drawVolume
+/vis/viewer/set/autoRefresh true
+/vis/scene/add/trajectories smooth
+/vis/scene/add/axes
+/vis/scene/add/eventID
+/vis/scene/add/scale 100 nm
+/vis/scene/endOfEventAction accumulate 100
+/vis/viewer/flush
+/vis/viewer/rebuild
+/vis/enable

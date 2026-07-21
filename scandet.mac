@@ -1,0 +1,76 @@
+
+# Wedge geometry
+###############################
+/wedge/exist 0
+/wedge/outerRadius {outer_radius} um
+###############################
+
+# Environment geometry
+###############################
+/control/alias r_cylinder {outer_radius}
+/cylinder/cylinderRadius {r_cylinder} um
+/control/multiply d_cylinder {r_cylinder} 2
+/control/subtract cut {outer_radius} {h}
+/control/add posSphere {d_cylinder} {cut}
+/control/add posTube {r_cylinder} {cut} 
+###############################
+
+/run/reinitializeGeometry
+/run/initialize
+
+/control/execute vis.mac
+
+###############################
+# Particles
+###############################
+
+# Ag-111
+/gps/particle ion
+/gps/ion 47 111 0 0
+
+#Lu-177
+#/gps/particle ion
+#/gps/ion 71 177 0 0
+
+/gps/energy 0 MeV
+
+###############################
+# Source geometry
+###############################
+
+# membrane
+/gps/pos/type Surface
+/gps/pos/shape Sphere
+/gps/pos/centre 0 0 0
+/gps/pos/radius {outer_radius} um
+/gps/pos/confine physCell
+
+# cytoplasm
+#/gps/pos/type Volume
+#/gps/pos/shape Sphere
+#/gps/pos/centre 0 0 0
+#/gps/pos/radius {outer_radius} um
+#/gps/pos/confine physCell
+
+# environment - Emisphere
+#/gps/pos/type Volume
+#/gps/pos/shape Sphere
+#/gps/pos/centre 0 0 {posSphere} um
+#/gps/pos/radius 3 mm
+#/gps/pos/confine physEmiSphere
+
+# environment - Tube
+#/gps/pos/type Volume
+#/gps/pos/shape Cylinder
+#/gps/pos/centre 0 0 {posTube} um
+#/gps/pos/radius {r_cylinder} um
+#/gps/pos/halfz  3 mm
+#/gps/pos/rot1 0 0 -1
+#/gps/pos/rot2 0 1 0
+#/gps/pos/confine physTube
+
+###############################
+# Running
+###############################
+#/run/printProgress 1000000
+#/run/beamOn 10000000

@@ -1,0 +1,93 @@
+
+###############################
+#GEOMETRY
+###############################
+/wedge/exist 0
+/wedge/outerRadius 5 um
+
+/run/reinitializeGeometry
+/run/initialize
+
+###############################
+#PARTICLES
+###############################
+
+#alpha
+#/gps/particle alpha
+
+#Ag-111
+/gps/particle ion
+/gps/ion 47 111 0 0
+
+#Lu-177
+#/gps/particle ion
+#/gps/ion 71 177 0 0
+
+#I-125
+#/gps/particle ion
+#/gps/ion 53 125 0 0
+
+
+###############################
+#SOURCE GEOMETRIES
+###############################
+
+#pointlike
+#/gps/pos/type Point
+
+#environment - Emisphere
+#/gps/pos/type Volume
+#/gps/pos/shape Sphere
+#/gps/pos/centre 0 0 15 um
+#/gps/pos/radius 3 mm
+#/gps/pos/confine physEmiSphere
+
+#environment - Tube
+#/gps/pos/type Volume
+#/gps/pos/shape Cylinder
+#/gps/pos/centre 0 0 7.5 um
+#/gps/pos/radius 14 um
+#/gps/pos/halfz  3 mm
+#/gps/pos/rot1 0 0 -1
+#/gps/pos/rot2 0 1 0
+#/gps/pos/confine physTube
+
+#membrane
+/gps/pos/type Surface
+/gps/pos/shape Sphere
+/gps/pos/centre 0 0 0
+/gps/pos/radius 5 um
+/gps/pos/confine physCell
+
+#cytoplasm
+#/gps/pos/type Volume
+#/gps/pos/shape Sphere
+#/gps/pos/centre 0 0 0
+#/gps/pos/radius 14 um
+#/gps/pos/confine physCell
+
+#nucleus
+#/gps/pos/type Volume
+#/gps/pos/shape Sphere
+#/gps/pos/centre 0 0 10.5 um
+#/gps/pos/radius 3 um
+#/gps/pos/confine physNucleus
+
+
+#whole cell
+#/gps/pos/type Volume
+#/gps/pos/shape Ellipsoid
+#/gps/pos/centre 0 0 0
+#/gps/pos/halfx 2.5 um
+#/gps/pos/halfy 14.312 um
+#/gps/pos/halfz 14.312 um
+
+#ENERGY
+
+/gps/ang/type iso
+/gps/energy 0 MeV
+
+
+#RUNNING
+#/run/printProgress 1000
+#/run/beamOn 10000
